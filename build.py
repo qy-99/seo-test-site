@@ -37,6 +37,13 @@ footer{background:#0f172a;color:#cbd5e1;font-size:13px;padding:24px 0}
 """
 
 
+GA_ID = "G-38XMXZGRYR"  # Google Analytics 4 property "Breeze Aircon (Demo)"
+GA = f"""<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
+gtag('js',new Date());gtag('config','{GA_ID}');</script>
+"""
+
+
 def page(path, title, desc, h1, body, schema=None, head_extra="", canonical=True, depth=0):
     up = "../" * depth
     nav = "".join(f'<a href="{(up + href) or "./"}">{label}</a>' for href, label in NAV)
@@ -57,7 +64,7 @@ def page(path, title, desc, h1, body, schema=None, head_extra="", canonical=True
 <meta property="og:description" content="{desc or h1}">
 <meta property="og:image" content="{BASE}/img/og.png">
 <link rel="stylesheet" href="{up}style.css">
-{ld}{head_extra}
+{GA}{ld}{head_extra}
 </head>
 <body>
 <div class="banner">Demo site for testing SEO software. Breeze Aircon is fictional.</div>
