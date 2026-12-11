@@ -17,9 +17,9 @@ NAME = "Breeze Aircon (Demo)"
 DISCLAIMER = ("This is a demo website used to test SEO software. Breeze Aircon is a fictional "
               "business: no services are offered and no enquiries are answered.")
 
-NAV = [("index.html", "Home"), ("aircon-servicing.html", "Aircon Servicing"),
+NAV = [("", "Home"), ("aircon-servicing.html", "Aircon Servicing"),
        ("chemical-wash.html", "Chemical Wash"), ("installation.html", "Installation"),
-       ("pricing.html", "Pricing"), ("blog/index.html", "Tips"), ("about.html", "About"),
+       ("pricing.html", "Pricing"), ("blog/", "Tips"), ("about.html", "About"),
        ("contact.html", "Contact")]
 
 CSS = """
@@ -39,7 +39,7 @@ footer{background:#0f172a;color:#cbd5e1;font-size:13px;padding:24px 0}
 
 def page(path, title, desc, h1, body, schema=None, head_extra="", canonical=True, depth=0):
     up = "../" * depth
-    nav = "".join(f'<a href="{up}{href}">{label}</a>' for href, label in NAV)
+    nav = "".join(f'<a href="{(up + href) or "./"}">{label}</a>' for href, label in NAV)
     url = f"{BASE}/{path}".replace("/index.html", "/")
     meta_desc = f'<meta name="description" content="{desc}">' if desc else ""
     canon = f'<link rel="canonical" href="{url}">' if canonical else ""
@@ -61,7 +61,7 @@ def page(path, title, desc, h1, body, schema=None, head_extra="", canonical=True
 </head>
 <body>
 <div class="banner">Demo site for testing SEO software. Breeze Aircon is fictional.</div>
-<header><div class="in"><a class="brand" href="{up}index.html">{NAME}</a>{nav}</div></header>
+<header><div class="in"><a class="brand" href="{up or './'}">{NAME}</a>{nav}</div></header>
 <main>
 <h1>{h1}</h1>
 {body}
