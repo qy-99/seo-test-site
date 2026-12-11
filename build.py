@@ -251,6 +251,9 @@ def build():
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n",
                                     encoding="utf-8")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
+    # Search Console ownership check for https://qy-99.github.io/seo-test-site/
+    (OUT / "googlea81372c00d504de6.html").write_text(
+        "google-site-verification: googlea81372c00d504de6.html", encoding="utf-8")
     print(f"Built {len(urls)} pages for {BASE}")
 
 
