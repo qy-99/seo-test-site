@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: http://localhost:8000/sitemap.xml
+Sitemap: https://qy-99.github.io/seo-test-site/sitemap.xml
